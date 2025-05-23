@@ -1,0 +1,3 @@
+A tube that puts the player into the Ball Physics state, causing them to roll without player input.
+
+This object needs to have an exit direction set when creating it. This direction controls where a second hitbox to remove the player from their rolling state is placed. In addition, an array of animation names can be set as BlacklistedAnimations, if the player passes through the Zoom Tube Point hitbox while in an animation in this array, they will NOT be set to the Ball Physics state and will instead just pass straight through the point.
