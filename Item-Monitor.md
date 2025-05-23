@@ -38,11 +38,11 @@ Crystals|10 Crystal Shards
 LifePetals|7 Life Petals (equivalent to half of the player's health bar)
 Invincibility|Invincibility
 BloodCrystals|3 Life Petals (equivalent to one and a half points on the player's health bar) and 5 Crystal Shards.
-1UP|A generic extra life, used if the player character's ID surpasses 4
-1UP_Lilac|An extra life
-1UP_Carol|An extra life
-1UP_Milla|An extra life
-1UP_Neera|An extra life
+1UP|A generic extra life, used if the player character's ID is 5 or higher.
+1UP_Lilac|An extra life, used if the player character is 0.
+1UP_Carol|An extra life, used if the player character is either 1 or 2.
+1UP_Milla|An extra life, used if the player character is 3.
+1UP_Neera|An extra life, used if the player character is 4.
 Merga|Damages the player for a full point of health.
 
 #### Script Creation
@@ -58,3 +58,6 @@ Then I loop through each object, splitting the name on a space and discarding an
 If needed, we can choose to change the sound references away from the default Sonic Origins/Sonic Mania names (as seen in the example, as I used different names for the sounds in Hidden Palace Zone, mostly copied from my [Sonic mod](https://github.com/Knuxfan24/Freedom-Planet-2-Sonic-Mod)).
 
 The final step is to assign the monitor's type. For Hidden Palace, I did this using the name split and a switch statement, checking the monitor's name and setting the `itemType` variable on the monitor script to the approriate type. I did also have a default state to print an error and delete the monitor if I didn't have a match, but this is not a hard requirement, as unassigned monitors will default to being a Wood Shield.
+
+> **Note**
+> If the monitor type is manually set to Lilac1UP, Carol1UP, Milla1UP or Neera1UP then it will use that character's animator, even if the player character is not the intended one. For most cases, the regular ExtraLife type will be desired instead.
