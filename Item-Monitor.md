@@ -1,7 +1,60 @@
-A Sonic styled item monitor, currently supports giving any of the five shield types, 10 crystal shards, 7 life petals, 7 blood crystals, invincibility, an Extra Life or a damaging Merga item. The monitor's item type will respect usage of the No Petals, Crystals to Petals and Items to Bombs Brave Stones, as well as the Strong Shields Potion.
+A Sonic styled item monitor, acting as a stand in to Freedom Planet 2's own item box.
 
-This object expects to be attached to the root of an object for the monitor itself, with the display being a child object. Both need an animator, with the main monitor body's animator having an animation called "Broken" (for when the monitor is opened and its remains are left behind) and the child animator's animator having animations for all the different items (see the itemType switch statement in the idle state for the animation names and which item they correspond to).
+### Usage
 
-For this reason, an Asset Bundle should be used by any stage mods utilising this object. Said Asset Bundle needs to be set in the monitor script upon creation, or the monitor object will delete itself with an error in the BepInEx console.
+#### Unity Scene Object Setup
 
-The sound names used by the monitor object (by default) match things from Sonic Origins and Sonic Mania, but the names can be overridden when creating the monitor script and attaching it to whatever object requires it.
+![](./images/monitor_unityobject.png) | 
+|:--:| 
+| *A monitor's base object in the Unity Editor, taken from Proto Palace Zone in my [Hidden Palace Zone mod](https://github.com/Knuxfan24/Freedom-Planet-2-Hidden-Palace-Zone-Mod).* |
+
+This script needs to be added to an object that contains a Sprite Renderer, an Animator and a 2D Box Collider. In addition, this object needs to have a child object with a Sprite Renderer and an Animator of its own.
+
+#### Animator Setup
+![](./images/monitor_baseanimator.png) | 
+|:--:| 
+| *The Animator setup expected by the monitor's base.* |
+
+The main monitor object's Animator is rather simple, only requiring two animations. While the name of the first one (named Idle in my example pictured above), the second animation MUST be called `Broken`.
+
+This is the animation that the monitor's object will switch to upon being hit. In most cases, this will simply be a static sprite of the monitor's remains.
+
+![](./images/monitor_displayanimator.png) | 
+|:--:| 
+| *The Animator setup expected by the monitor's display.* |
+
+The animator for the monitor's child object is more complex, having animation sets for the different items the monitor can provide to the player. For full compatibility all of these animations should be included in your animator, though the default animation doesn't matter; as the object's idle state will overwrite the animation that is playing if it isn't the correct one.
+
+For ease of reference, the animation names and the item that they give are: 
+
+Name|Item
+----|---------
+WoodShield|A Wood Shield
+EarthShield|An Earth Shield
+AquaShield|A Water Shield
+FireShield|A Fire Shield
+MetalShield|A Metal Shield
+Crystals|10 Crystal Shards
+LifePetals|7 Life Petals (equivalent to half of the player's health bar)
+Invincibility|Invincibility
+BloodCrystals|3 Life Petals (equivalent to one and a half points on the player's health bar) and 5 Crystal Shards.
+1UP|A generic extra life, used if the player character's ID surpasses 4
+1UP_Lilac|An extra life
+1UP_Carol|An extra life
+1UP_Milla|An extra life
+1UP_Neera|An extra life
+Merga|Damages the player for a full point of health.
+
+#### Script Creation
+
+![](./images/monitor_creation.png) | 
+|:--:| 
+| *The code used to add the script to the monitor objects in my [Hidden Palace Zone mod](https://github.com/Knuxfan24/Freedom-Planet-2-Hidden-Palace-Zone-Mod).* |
+
+To attach the monitor script to an object in your stage mod, I recommend adding a Harmony patch on FPStage's Start function. In my example, I am checking if the loaded scene is either `ProtoPalace` or `HiddenPalace2013` then finding every object in the scene that have a name beginning with `Monitor` (as I named all of them as `Monitor[Item]`).
+
+Then I loop through each object, splitting the name on a space and discarding anything past the first (to remove any (1), (2), etc identifiers). The next step is to actually create the montior's script, which is done with the `ItemMonitor monitorScript = monitor.AddComponent<ItemMonitor>();` line, adding it as a component to the base object while also keeping a reference of it to further modify. Be sure to specify the asset bundle containing your monitor's sounds next, as the object will not function without one (simply printing an error to the BepInEx console before deleting itself)!
+
+If needed, we can choose to change the sound references away from the default Sonic Origins/Sonic Mania names (as seen in the example, as I used different names for the sounds in Hidden Palace Zone, mostly copied from my [Sonic mod](https://github.com/Knuxfan24/Freedom-Planet-2-Sonic-Mod)).
+
+The final step is to assign the monitor's type. For Hidden Palace, I did this using the name split and a switch statement, checking the monitor's name and setting the `itemType` variable on the monitor script to the approriate type. I did also have a default state to print an error and delete the monitor if I didn't have a match, but this is not a hard requirement, as unassigned monitors will default to being a Wood Shield.
