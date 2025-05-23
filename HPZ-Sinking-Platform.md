@@ -1,0 +1,1 @@
+A platform which begins to move down when the player steps onto it. Upon stepping off, the platform rises back to its original height. This is intended to simulate a platform floating on the surface of water and rising back to said surface once the weight is removed from it, but water is not strictly required (and does not impact this object's behaviour at all).
