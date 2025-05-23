@@ -1,0 +1,3 @@
+A valve that shoots the player up in a water geyser when they cross it. This object expects multiple child objects for the various pieces of the geyser, as well as an animator containing an animation called spin, which should loop back into its idle animation upon completion.
+
+This object requires an Asset Bundle to be set when creating it, or it will delete itself with an error in the BepInEx console. In addition, the sound name used by this object defaults to `classic_watergeyser`, but can be changed when creating and attaching the script to an object.
