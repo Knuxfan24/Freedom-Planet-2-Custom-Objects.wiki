@@ -1,0 +1,3 @@
+A tube that forces the player character to roll along a preset path, ignoring any stage collision not placed on the Foreground C plane (which seems to be unused in the base game anyway) along the way.
+
+This object requires an array of points to be assigned to it when creating the script, these points will be travelled to in sequence, with the final one ejecting the player out to the right in Carol's rolling state while setting them back to the Foreground A plane.
