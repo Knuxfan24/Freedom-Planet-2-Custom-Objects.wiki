@@ -1,0 +1,7 @@
+A Sonic styled item monitor, currently supports giving any of the five shield types, 10 crystal shards, 7 life petals, 7 blood crystals, invincibility, an Extra Life or a damaging Merga item. The monitor's item type will respect usage of the No Petals, Crystals to Petals and Items to Bombs Brave Stones, as well as the Strong Shields Potion.
+
+This object expects to be attached to the root of an object for the monitor itself, with the display being a child object. Both need an animator, with the main monitor body's animator having an animation called "Broken" (for when the monitor is opened and its remains are left behind) and the child animator's animator having animations for all the different items (see the itemType switch statement in the idle state for the animation names and which item they correspond to).
+
+For this reason, an Asset Bundle should be used by any stage mods utilising this object. Said Asset Bundle needs to be set in the monitor script upon creation, or the monitor object will delete itself with an error in the BepInEx console.
+
+The sound names used by the monitor object (by default) match things from Sonic Origins and Sonic Mania, but the names can be overridden when creating the monitor script and attaching it to whatever object requires it.
