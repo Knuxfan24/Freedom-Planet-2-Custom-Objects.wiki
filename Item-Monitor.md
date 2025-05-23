@@ -59,5 +59,14 @@ If needed, we can choose to change the sound references away from the default So
 
 The final step is to assign the monitor's type. For Hidden Palace, I did this using the name split and a switch statement, checking the monitor's name and setting the `itemType` variable on the monitor script to the approriate type. I did also have a default state to print an error and delete the monitor if I didn't have a match, but this is not a hard requirement, as unassigned monitors will default to being a Wood Shield.
 
-> **Note**
+> **Note:**
 > If the monitor type is manually set to Lilac1UP, Carol1UP, Milla1UP or Neera1UP then it will use that character's animator, even if the player character is not the intended one. For most cases, the regular ExtraLife type will be desired instead.
+
+> **Note:**
+> If the player has a Shield Charm equipped, then all Shield Monitors will be changed to the approriate type. This also applies to the Rainbow Charm's randomisation (which also factors in Invincibility Monitors).
+
+> **Note:**
+> if the player has the Items To Bombs Brave Stone equipped, then all monitors will be changed to the Merga type.
+
+> **Note:**
+> If the player has the No Petals Brave Stone equipped, then all Life Petal Monitors will be changed to Crystal Shard Monitors. Likewise, the More Petals Brave Stone will change all Crystal Shard Monitors into Life Petal Monitors. If both are equipped, then all Life Petal Monitors and all Crystal Shard Monitors will be changed into Blood Crystal Monitors.
